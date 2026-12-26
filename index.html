@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101e2e"><meta name="description" content="选择你的行者，三人接力，挑战十二重天宫。国风像素动作游戏，电脑和手机横屏均可试玩，进度保存在当前浏览器。"><title>闯天宫 · 朱雀焚宫｜网页版</title>
+<meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: data:"><link rel="stylesheet" href="screen.css"><style>.modeCards{display:flex!important;justify-content:center!important}.modeCards .modeScene{width:65%!important;flex:none!important}</style></head><body>
+<div id="bg"></div>
+<div hidden><img id="sunrig"><img id="sunlimbs"><img id="sunmap"><img id="sunhost"><img id="sunbird132"><img id="forgelord"><img id="forgecourt"><img id="fireurn"><img id="slagfist"><img id="obsidianbug"><img id="scorpfx"><img id="venomnest"><img id="sunbird"><img id="embercast"><img id="emberrites"><img id="ashstone"><img id="ashbridge"><img id="ashflow"><img id="caldera"><img id="emberhost"><img id="embersurge"><img id="hourglass"><img id="triumph"><img id="fest"><img id="courier"><img id="journeys"><img id="dojo"><img id="kiln"><img id="sage"><img id="undertow"><img id="carpface"><img id="aurum"><img id="briar"><img id="brine"><img id="cinder"><img id="ochre"><img id="prologue"><img id="kings"><img id="tidal"><img id="atelier"><img id="vault"><img id="talismans"><img id="dawn"><img id="brush"><img id="legends"><img id="reliquary"><img id="priest"><img id="commander"><img id="scroll"><img id="relics"><img id="sky"><img id="hall"><img id="wood"><img id="banyan"><img id="forest"><img id="sigils"><img id="raiment"><img id="sanctum"><img id="terrace"><img id="stargate"></div>
+<div hidden class="fxSheets"><img id="earthrise" src="earthrise.webp"><img id="fxpyrea" src="fxpyrea.webp"><img id="fxpyreb" src="fxpyreb.webp"><img id="fxrimea" src="fxrimea.webp"><img id="fxrimeb" src="fxrimeb.webp"><img id="fxspirita" src="fxspirita.webp"><img id="fxspiritb" src="fxspiritb.webp"><img id="fxblooma" src="fxblooma.webp"><img id="fxbloomb" src="fxbloomb.webp"><img id="fximpacts" src="fximpacts.webp"><img id="fxsurge" src="fxsurge.webp"><img id="fxcuts" src="fxcuts.webp"><img id="fxpalace" src="fxpalace.webp"></div>
+<main id="app">
+<section id="map">
+ <div id="vista"></div><div class="mapShade"></div>
+ <canvas id="weather" aria-hidden="true" width="1280" height="720"></canvas>
+ <section id="opening" hidden></section>
+ <div id="constellation"></div>
+ <div id="mapUI"></div>
+ <svg id="path" viewBox="0 0 1280 720" width="1280" height="720"></svg>
+ <div id="nodes"></div>
+ <div id="dock"></div>
+</section>
+<section id="field" hidden>
+ <canvas width="1280" height="720" id="board"></canvas>
+ <div id="hud">
+  <button id="air" hidden data-go="oxygen" aria-label="前往氧气泡"></button><div id="vitals"></div><div id="relayBar" hidden></div><div id="relayLine" hidden></div><div id="progress"></div><div id="battleMenu"></div>
+  <div id="challenge" hidden></div><div id="chain" hidden></div><div id="boons"></div><div id="winds" hidden></div><div id="boss"></div>
+  <div id="doors"></div><div id="banner"></div>
+  <div id="dojoSeats"></div><div id="waitingScroll"></div><div id="fightButtons"></div>
+  <div id="moveArea"><div id="pad"><div id="thumb"></div></div></div>
+  <div id="tips"></div>
+ </div>
+ <div id="chapterInk" hidden></div><div id="cine" hidden></div>
+</section>
+<section id="veil" hidden><div id="panel" role="dialog" aria-modal="true"></div></section>
+<section id="library" hidden></section><aside id="toast" hidden></aside><aside id="powerNotice" aria-live="polite" hidden></aside>
+</main>
+<div id="loading">
+ <button type="button" id="ageBadge" class="ageMark" aria-label="12+ 适龄提示" aria-haspopup="dialog"><img alt="12+ CADPA 适龄提示" src="age12.jpg" width="849" height="1085"></button>
+ <b>闯天宫</b><small id="bootText">正在连接天宫，请稍候</small><button id="retryBoot" hidden>重新加载</button>
+ <section id="healthNotice" aria-labelledby="healthTitle">
+  <h2 id="healthTitle">健康游戏忠告</h2>
+  <p>抵制不良游戏，拒绝盗版游戏。</p>
+  <p>注意自我保护，谨防受骗上当。</p>
+  <p>适度游戏益脑，沉迷游戏伤身。</p>
+  <p>合理安排时间，享受健康生活。</p>
+ </section>
+</div>
+<aside id="ageInfo" role="dialog" aria-modal="true" aria-labelledby="ageTitle" hidden>
+ <section><h2 id="ageTitle">12+ 适龄提示</h2>
+ <p>《闯天宫》建议年满 12 周岁的玩家体验。未成年人请在监护人指导下游戏。</p>
+ <p>游戏包含幻想战斗、装备收集和随机招募。网页版仅提供单人试玩。进度保存在当前浏览器，清理网站数据会丢失。</p>
+ <p>请合理安排游戏时间，注意休息，勿向陌生人透露个人信息。</p>
+ <button id="ageClose" type="button">我知道了</button></section>
+</aside>
+<script>
+// The age label can be read even if loading finishes while the dialog is open.
+(function(){
+ var overlay=document.getElementById('ageInfo'),lastTrigger;
+ function closeInfo(){
+  overlay.hidden=true;
+  if(lastTrigger&&lastTrigger.offsetWidth)lastTrigger.focus()
+ }
+ document.addEventListener('click',function(e){
+  var trigger=e.target.closest('.ageMark');
+  if(trigger){lastTrigger=trigger;overlay.hidden=false;document.getElementById('ageClose').focus()}
+  else if(e.target===overlay||e.target.id==='ageClose')closeInfo()
+ });
+ document.addEventListener('keydown',function(e){
+  if(overlay.hidden)return;
+  e.stopImmediatePropagation();
+  if(e.key==='Escape'){e.preventDefault();closeInfo()}
+  if(e.key==='Tab'){e.preventDefault();document.getElementById('ageClose').focus()}
+ },true)
+})();
+// Start counting after the notice has had a paint, alongside asset loading.
+window.tgNoticeReady=new Promise(function(ready){
+ requestAnimationFrame(function(){
+  requestAnimationFrame(function(){
+   var start=performance.now();
+   function check(){
+    var paint=performance.getEntriesByName&&performance.getEntriesByName('first-contentful-paint')[0];
+    var left=Math.max(start,paint?paint.startTime:0)+2000-performance.now();
+    if(left>0)setTimeout(check,Math.ceil(left));
+    else ready()
+   }
+   setTimeout(check,2000)
+  })
+ })
+});
+</script>
+
+<script>// Keep this independent from the engine so parse errors also have a visible cause.
+(function(){
+ var failed=false;
+ window.tgBootError=function(detail){
+  if(window.tgStarted||failed)return;
+  failed=true;
+  document.getElementById('bootText').textContent='未能载入'+detail;
+  var retry=document.getElementById('retryBoot');
+  retry.hidden=false;
+  retry.onclick=function(){location.reload()}
+ };
+ window.addEventListener('error',function(e){
+  if(e.target===document.getElementById('engine')||e.filename){
+   window.tgBootError('游戏脚本'+(e.lineno?' L'+e.lineno:''))
+  }
+ },true);
+})();</script><script src="preload.js" onerror="window.tgBootError('资源清单')"></script><script id="engine" src="engine.js"></script></body></html>
